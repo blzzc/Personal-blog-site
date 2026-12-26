@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 740 410">
+<defs>
+<pattern id="grid" width="38" height="38" patternUnits="userSpaceOnUse" patternTransform="skewY(-14)"><path d="M0 38V0h38" fill="none" stroke="#111" stroke-width="1.6" opacity=".32"/></pattern>
+<pattern id="shade" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.5" fill="#111"/></pattern>
+<g id="page" stroke="#111" stroke-width="5" stroke-linejoin="round">
+  <path fill="#111" d="m0 9 113 56v36L0 45z"/><path fill="#fff" d="M113 65 239 2v36l-126 63z"/><path fill="url(#shade)" d="M113 65 239 2v36l-126 63z"/><path fill="#fff" d="M0 9 126-54 239 2 113 65z"/>
+  <path d="m33 9 88-44M55 20l88-44M77 31l62-31" stroke-width="7"/><path d="m18 36 15 7" stroke="#74d6ff" stroke-width="8"/>
+</g>
+<g id="box" stroke="#111" stroke-width="4" fill="#fff"><path d="M0 0h72v34H0z"/><path d="M24 0v34m24 0v34"/><path d="m0 34 8 8h72V8l-8-8v34Z" fill="#111"/></g>
+</defs>
+<path fill="#79d6fc" d="M0 0h740v410H0z"/><path fill="url(#grid)" d="M0 0h740v410H0z"/>
+<g transform="translate(244 97) rotate(-7 120 110)">
+<path d="m25 202 128-60 117 56-127 65Z" fill="#101010"/>
+<use xlink:href="#page" y="142"/><use xlink:href="#page" y="71"/><use xlink:href="#page"/>
+</g>
+<g fill="none" stroke="#111" stroke-width="4"><path d="M0 194h110v-78h154m-154 78v82h140m237-96h102v-77h151m-151 77v120h151" stroke-dasharray="10 7"/></g>
+<use xlink:href="#box" x="64" y="95"/><use xlink:href="#box" x="64" y="251"/><use xlink:href="#box" x="552" y="160"/><use xlink:href="#box" x="649" y="82"/><use xlink:href="#box" x="649" y="277"/>
+<path d="M495 236q0 62-54 62 54 0 54 63 0-63 54-63-54 0-54-62ZM209 37q0 37-35 37 35 0 35 39 0-39 36-39-36 0-36-37Z"/>
+</svg>

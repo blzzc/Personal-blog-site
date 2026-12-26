@@ -1,16 +1,88 @@
 <!doctype html>
 <html lang="zh-CN">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#f7efda" />
-    <meta name="description" content="记录文字、影像与日常观测的个人博客。" />
-    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
-    <title>ORBITAL LOG · 轨道日志</title>
-    <script type="module" crossorigin src="./assets/site.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/site.css">
-  </head>
-  <body>
-    <div id="root"></div>
-  </body>
-</html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#c0ff26">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Max 的学习博客。用自己的话，把学到的知识讲清楚。">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https://api.github.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Re:Learn — Max’s Blog</title>
+<link rel="icon" href="./relearn.svg">
+<link rel="stylesheet" href="./reader.css">
+<script defer src="./field.js"></script>
+<script defer src="./reader.js"></script>
+</head>
+<body>
+<header class="bar"><nav class="wrap nav">
+  <a class="brand" href="#home"><svg viewBox="0 0 44 44" width="39" height="39" aria-hidden="true"><g fill="currentColor" transform="rotate(12 22 22)"><path d="M17.5 0h9v44h-9zM0 17.5h44v9H0z"/><path transform="rotate(45 22 22)" d="M17.5 0h9v44h-9zM0 17.5h44v9H0z"/></g></svg><span>Re:Learn</span></a>
+  <button id="search" class="btn acid" title="搜索文章  /"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5.5 5.5"/></svg>搜索文章</button>
+</nav></header>
+<main id="home">
+  <section class="masthead">
+    <div class="grid-bg"></div>
+    <div class="wrap hero">
+      <div class="heading">
+        <h1 aria-label="Max’s Blog">
+          <svg class="mast-type" viewBox="0 0 650 145" fill="currentColor" aria-hidden="true">
+            <path fill="#ff409b" d="M329 119Q445 100 601 107L586 112l31 3-35 4 10 2q-83 0-184 11l-52 6 16-5-47 4 10-5-29 2 17-6-11-1Z"/>
+            <g transform="translate(22 12) skewX(-10)" fill-rule="evenodd">
+              <path d="M0 100V0h34l8 56 8-56h34v100H61V40l-10 60H33L23 40v60z"/>
+              <path d="M86 100 105 0h40l18 100h-28l-2-17h-18l-2 17Zm32-36h12l-6-45Z"/>
+              <path d="M159 0h28l8 29 9-29h24l-18 49 21 51h-29l-8-29-7 29h-21l14-51Z"/>
+              <path d="M231 0h21l-2 18-9 15h-13l6-13h-5Z"/>
+              <path d="M319 33h-26v-7q0-9-7-9-6 0-6 8c0 15 40 17 40 45v5q0 27-34 27-34 0-34-27v-9h26v9q0 9 8 9t8-8c0-17-40-18-40-47v-3q0-28 33-28 32 0 32 26z"/>
+              <path d="M345 100V0h38q29 0 29 24v4q0 16-13 20 16 4 16 20v5q0 27-28 27Zm27-59h5q9 0 9-9v-4q0-9-9-9h-5Zm0 40h6q10 0 10-10v-4q0-9-10-9h-6Z"/>
+              <path d="M420 0h28v78h27v22h-55Z"/>
+              <path d="M476 31Q476-2 511-2t35 33v38q0 33-35 33t-35-33Zm27 41q0 10 8 10t8-10V28q0-10-8-10t-8 10Z"/>
+              <path d="M621 37h-27v-9q0-10-8-10t-8 10v44q0 10 8 10 9 0 9-10v-8h-10V46h36v54h-17l-3-9q-6 11-22 11-28 0-28-33V31q0-33 35-33t35 32Z"/>
+            </g>
+          </svg>
+        </h1>
+        <p>用自己的话，把学到的知识讲清楚。</p>
+      </div>
+      <div class="field">
+        <svg class="knot" viewBox="0 0 500 296" role="img" aria-label="互动标志，移动指针探索由四档竖线组成的绳结">
+          <g stroke="currentColor" fill="none"><path class="stripe" stroke-width=".96"/><path class="stripe" stroke-width="1.81"/><path class="stripe" stroke-width="2.96"/><path class="stripe" stroke-width="3.84"/></g>
+          <g opacity="0" id="lens" pointer-events="none">
+            <path d="M-40-40h80v80h-80z M0-8v16M-8 0H8" stroke="#ff409b" stroke-width="2" fill="none"/>
+            <path fill="#ff409b" d="M-43-43h6v6h-6zM37-43h6v6h-6zM-43 37h6v6h-6zM37 37h6v6h-6z"/>
+            <g><rect x="-41" y="44" width="100" height="21" fill="black"/><text x="-34" y="59" font-size="14" font-weight="bold" font-family="monospace" fill="white"/></g>
+          </g>
+        </svg>
+        <button class="pause" aria-label="暂停动画">Ⅱ</button>
+      </div>
+    </div>
+  </section>
+  <section class="wrap posts">
+    <div class="section-title">
+      <h2><i aria-hidden="true"></i>全部文章<span class="total" id="total"></span></h2>
+      <div class="controls">
+        <select id="sort" aria-label="文章排序"><option value="new">最新发布</option><option value="old">最早发布</option></select>
+        <div class="view">
+          <button aria-label="列表视图" aria-pressed="true" id="list"><svg class="icon" viewBox="0 0 24 24"><path d="M8 5h13M8 12h13M8 19h13M3 5h.2M3 12h.2M3 19h.2"/></svg></button>
+          <button aria-label="网格视图" aria-pressed="false" id="tiles"><svg class="icon" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg></button>
+        </div>
+      </div>
+    </div>
+    <div class="feed" id="feed"><p>正在加载文章…</p></div>
+  </section>
+  <footer class="wrap"><b>Re:Learn</b><a href="./orbital/">旧版 · 轨道日志</a></footer>
+</main>
+<main id="reading" class="wrap inner" hidden>
+  <nav class="row"><a href="#home" class="plain">全部文章</a><div class="controls"><button id="copy" class="plain">复制链接</button><button class="btn acid" id="jump">评论</button></div></nav>
+  <article id="article" class="paper reading"></article>
+  <section class="paper discussion" id="comments" aria-label="文章评论">
+    <div class="section-title"><h2><i></i>评论区</h2><button id="refresh" class="plain">刷新</button></div>
+    <div id="composer" class="composer"><textarea rows="3" maxlength="1024" aria-label="写评论" aria-describedby="help" id="review" placeholder="哪一点讲清楚了？哪里还想听个例子？"></textarea><output id="counter" for="review">0 / 50</output></div>
+    <div class="submit-comment"><p id="help">最多 50 字。在 GitHub 确认提交后，评论和用户名会公开显示。</p>
+      <button class="btn acid" id="send" disabled><svg class="icon" viewBox="0 0 24 24"><path d="M3 10 21 3l-7 18-3-8Z M11 13 21 3"/></svg>去 GitHub 提交</button>
+    </div>
+    <p class="feedback" id="notice" role="status" hidden></p>
+    <div class="comment-list" id="responses" aria-live="polite"></div>
+    <button hidden id="more" class="btn">查看更早的评论</button>
+  </section>
+</main>
+<dialog id="finder" aria-label="搜索文章"><div class="dialogtop"><h2>搜索文章</h2><button id="close" aria-label="关闭">×</button></div><div class="dialogbody"><input id="query" type="search" autocomplete="off" placeholder="搜索标题、分类或正文" aria-label="搜索标题、分类或正文"><div id="matches"></div></div></dialog>
+<noscript>请启用 JavaScript 阅读文章。</noscript>
+</body></html>
