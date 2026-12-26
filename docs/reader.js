@@ -165,6 +165,7 @@ async function loadReviews(page=1){
   }
 }
 function route(){
+  if(!byId('studio').hidden)return;
   const key=location.hash.startsWith('#read/')?location.hash.slice(6):'';
   const post=posts.find(p=>p.id===key);
   if(!active&&post)position=window.scrollY;
@@ -201,7 +202,7 @@ function bind(){
   window.addEventListener('focus',()=>{if(pending)loadReviews()});
   window.addEventListener('hashchange',route);
   document.addEventListener('keydown',e=>{
-    if(byId('finder').open||e.isComposing||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;
+    if(!byId('studio').hidden||document.querySelector('dialog[open]')||e.isComposing||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;
     if(e.key==='Escape'&&active)location.hash='home';
     if(e.key==='/'||((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k')){e.preventDefault();openSearch()}
   });
@@ -221,6 +222,7 @@ async function start(){
   try{
     const [data,examples]=await Promise.all([load('relearn.json'),load('examples.json')]);
     posts=combine(data,examples);feed();bind();route();
+    setupAuthor(examples);
   }catch(e){
     byId('feed').innerHTML='<p>文章暂时无法加载，请刷新页面重试。</p>';console.error(e);
   }

@@ -9,14 +9,19 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https://api.github.com; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>Re:Learn — Max’s Blog</title>
 <link rel="icon" href="./relearn.svg">
-<link rel="stylesheet" href="./reader.css">
+<link rel="stylesheet" href="./reader.css?v=3">
 <script defer src="./field.js"></script>
-<script defer src="./reader.js"></script>
+<script defer src="./author.js?v=3"></script>
+<script defer src="./reader.js?v=3"></script>
 </head>
 <body>
 <header class="bar"><nav class="wrap nav">
   <a class="brand" href="#home"><svg viewBox="0 0 44 44" width="39" height="39" aria-hidden="true"><g fill="currentColor" transform="rotate(12 22 22)"><path d="M17.5 0h9v44h-9zM0 17.5h44v9H0z"/><path transform="rotate(45 22 22)" d="M17.5 0h9v44h-9zM0 17.5h44v9H0z"/></g></svg><span>Re:Learn</span></a>
-  <button id="search" class="btn acid" title="搜索文章  /"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5.5 5.5"/></svg>搜索文章</button>
+  <div class="controls account">
+    <button id="search" class="btn acid" aria-label="搜索文章" title="搜索文章  /"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5.5 5.5"/></svg><span>搜索文章</span></button>
+    <button id="mode" class="btn" disabled><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="4"/><path d="M4 21v-2a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v2"/></svg><span id="modeLabel">作者登录</span></button>
+    <button id="logout" class="plain" title="退出登录" aria-label="退出登录" hidden><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3H4v18h6m-1-9h12m-5-5 5 5-5 5"/></svg><span>退出</span></button>
+  </div>
 </nav></header>
 <main id="home">
   <section class="masthead">
@@ -84,5 +89,70 @@
   </section>
 </main>
 <dialog id="finder" aria-label="搜索文章"><div class="dialogtop"><h2>搜索文章</h2><button id="close" aria-label="关闭">×</button></div><div class="dialogbody"><input id="query" type="search" autocomplete="off" placeholder="搜索标题、分类或正文" aria-label="搜索标题、分类或正文"><div id="matches"></div></div></dialog>
+<dialog id="login" aria-labelledby="loginTitle">
+  <div class="dialogtop"><h2 id="loginTitle">作者登录</h2><button id="cancelLogin" aria-label="关闭">×</button></div>
+  <div class="dialogbody">
+    <p class="identity"><strong>GitHub</strong> <b>@blzzc</b></p>
+    <p>仅限博客作者。阅读和评论无需在这里登录。</p>
+    <div id="loginControls">
+      <label for="credential">GitHub 细粒度访问令牌</label>
+      <input id="credential" autocomplete="off" type="password" autocapitalize="none" spellcheck="false" placeholder="github_pat_…" aria-describedby="secretHint" maxlength="255">
+      <p id="secretHint">令牌仅用于请求 GitHub API，刷新页面或退出后清除。请勿输入账号密码。</p>
+      <details>
+        <summary>第一次登录？创建专用令牌</summary>
+        <ol>
+          <li>用 <b>blzzc</b> 登录 GitHub，<a target="_blank" rel="noopener noreferrer" href="https://github.com/settings/personal-access-tokens/new?name=ReLearn&amp;target_name=blzzc&amp;expires_in=30&amp;contents=write">创建细粒度令牌 ↗</a>。</li>
+          <li>选择 <b>Only select repositories</b>，只勾选 <b>Personal-blog-site</b>。</li>
+          <li>确认 <b>Contents</b> 为 <b>Read and write</b>，选较短有效期。生成后仅在本站输入，请勿分享。</li>
+        </ol>
+      </details>
+      <button class="btn acid" id="verify">验证并进入创作模式 ↗</button>
+    </div>
+    <p id="authError" role="alert" hidden></p>
+  </div>
+</dialog>
+<div id="status" role="status"></div>
+<main class="wrap studio" id="studio" hidden>
+  <section id="desk" hidden>
+    <div class="section-title">
+      <h2><i></i>我的文章<span id="authorTotal" class="total"></span></h2>
+      <button class="btn acid" id="new">＋ 写文章</button>
+    </div>
+    <p class="studioHint"><b>@blzzc</b> 草稿保存在当前浏览器，发布后读者才能看到。</p>
+    <div id="mine"></div>
+    <footer><button class="plain" id="restore">导入旧版草稿</button><input type="file" id="file" accept=".json" hidden>
+      <button class="plain" id="samples">隐藏示例文章</button></footer>
+  </section>
+<section id="compose" hidden>
+  <div class="row"><button id="exit" class="plain">× 退出编辑</button><div class="controls">
+    <button class="plain" id="toggle">预览</button><button class="btn" id="save">存草稿</button>
+    <button class="btn acid" id="ready">发布文章</button>
+  </div></div>
+  <div class="paper" id="input">
+    <input id="title" autocomplete="off" aria-label="标题" maxlength="160" placeholder="文章标题">
+    <input id="category" autocomplete="off" aria-label="分类" maxlength="20" placeholder="分类（可选）">
+    <textarea id="summary" autocomplete="off" aria-label="摘要" maxlength="300" rows="2" placeholder="摘要（留空时自动摘取正文开头）"></textarea>
+    <div id="toolbar">
+      <button data-style="head">H2</button><button data-style="bold">加粗</button><button data-style="italic">斜体</button>
+      <button data-style="quote">引用</button><button data-style="list">列表</button><button data-style="code">代码</button><button data-style="link">链接</button>
+      <button id="image">＋ 配图</button><input hidden type="file" id="photo" accept="image/jpeg,image/png,image/webp,image/gif">
+    </div>
+    <textarea id="body" autocomplete="off" aria-label="正文" maxlength="180000" placeholder="试着用自己的话，讲清楚一个概念……"></textarea>
+    <p>支持基础 Markdown。可以直接粘贴图片，第一张图会显示在首页。</p>
+  </div>
+  <article class="paper reading" id="preview" hidden></article>
+</section>
+</main>
+<dialog id="leave" aria-label="退出前保存草稿"><div class="dialogtop"><h2>退出前保存草稿？</h2></div><div class="dialogbody">
+  <p>草稿只保存在当前浏览器，读者看到的内容不会改变。</p><div class="controls"><button id="discard" class="plain">放弃本次修改</button><button class="btn" id="keep">继续写</button><button class="btn acid" id="saveExit">保存草稿</button></div>
+</div></dialog>
+<dialog id="publish" aria-labelledby="confirmTitle">
+  <div class="dialogtop"><h2 id="confirmTitle">发布文章</h2><button id="cancelPublish" aria-label="关闭">×</button></div>
+  <div class="dialogbody">
+    <p id="publishText"></p>
+    <p class="hint">操作会提交到公开仓库，历史版本可能仍可查看。网站更新需要一点时间。</p>
+    <div class="controls"><button class="btn" id="backToDesk">取消</button><button class="btn acid" id="confirmPublish">确认发布</button></div>
+  </div>
+</dialog>
 <noscript>请启用 JavaScript 阅读文章。</noscript>
 </body></html>
