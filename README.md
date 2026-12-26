@@ -1,6 +1,6 @@
 # Re:Learn · Max’s Blog
 
-[阅读博客](https://blzzc.github.io/Personal-blog-site/) · [下载作者工作台](https://blzzc.github.io/Personal-blog-site/ReLearn-Author.zip) · [旧版轨道日志](https://blzzc.github.io/Personal-blog-site/orbital/)
+[阅读博客](https://blzzc.github.io/Personal-blog-site/) · [旧版轨道日志](https://blzzc.github.io/Personal-blog-site/orbital/)
 
 用自己的话，把学到的知识讲清楚。
 
